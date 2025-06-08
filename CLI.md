@@ -1,3 +1,18 @@
+## Command-Line Arguments
+
+These arguments can be passed when launching RimWorld or your test runner to control automated test behavior and filtering.
+
+| Argument     | Description                                                                 |
+|--------------|-----------------------------------------------------------------------------|
+| `--pid`      | Specifies the Package ID of the mod to test (must match `packageId` in `About.xml`) |
+| `--test`     | Runs all unit tests automatically after RimWorld completes its startup sequence |
+| `--where`    | Supplies an expression string to filter which tests are executed (see Expression Syntax below) |
+
+### Example
+```text
+RimWorldWin64.exe --pid "MyMod.PackageId" --test --where "status == Failed || category == Debug"
+```
+
 ## Expression Syntax
 
 This syntax is used to define filters via command-line arguments for selecting unit tests based on metadata like category, type, or method.
@@ -7,8 +22,16 @@ This syntax is used to define filters via command-line arguments for selecting u
 - Supports logical expressions using metadata fields
 - Combines conditions with boolean logic `&&` and `||`
 - Compatible with both predefined properties and custom metadata attributes
-- Matches by equality, inequality, or regex matching
-- Expression parsing is case-insensitive
+- Matches by equality, inequality, or regex
+- Property names are case-insensitive
+- Expression tokens are case-sensitive
+
+Property: `class`
+Operator: `==`
+Token: `MyMod.MyClass`
+```text
+--where "class == MyMod.MyClass"
+```
 
 ---
 
