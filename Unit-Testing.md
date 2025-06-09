@@ -1,6 +1,6 @@
 ## Command-Line Arguments
 
-These arguments can be passed when launching RimWorld or your test runner to control automated test behavior and filtering.
+These arguments can be passed when launching RimWorld or to test runner to control automated test behavior and filtering.
 
 | Argument     | Description                                                                 |
 |--------------|-----------------------------------------------------------------------------|
@@ -10,7 +10,7 @@ These arguments can be passed when launching RimWorld or your test runner to con
 
 ### Example
 ```text
-RimWorldWin64.exe --pid "MyMod.PackageId" --test --where "status == Failed || category == Debug"
+RimWorldWin64.exe --pid "MyMod.PackageId" --test --where "category == Debug"
 ```
 
 ## Expression Syntax
@@ -65,8 +65,8 @@ You can filter by the following:
 | `Passed`   | Test completed and passed |
 | `NotRun`   | Test has not yet been executed |
 | `Canceled` | Test was manually canceled before completion |
-| `Skipped`  | Test was skipped (typically by the user inside the test method if certain conditions were not met) |
-| `Pending`  | Test is queued or waiting to be ran |
+| `Skipped`  | Test was in the queue but was skipped |
+| `Pending`  | Test is queued and waiting to be ran |
 
 ### Comparison Operators
 
