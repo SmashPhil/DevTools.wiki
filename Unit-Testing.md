@@ -86,7 +86,7 @@ You can filter by the following:
 | Operator | Meaning                  |
 |----------|--------------------------|
 | `&&`     | Logical AND (both true)  |
-| `||`     | Logical OR (either true) |
+| `\|\|`     | Logical OR (either true) |
 | `and`    | Same as `&&`             |
 | `or`     | Same as `||`             |
 ---
