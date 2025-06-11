@@ -39,7 +39,7 @@ Token: `MyMod.MyClass`
 
 You can filter by the following:
 
-| Property    | Alias         | Description |
+| Property    | Enum          | Description |
 |-------------|---------------|-------------|
 | category  |               | A custom metadata tag used to group related tests |
 | method    |               | The name of the test method |
